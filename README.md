@@ -1,4 +1,4 @@
-# Mangas — by tengritoon.site
+# Mangas — By izuru
 
 Манга, манхва уншиж татдаг PC програм. **Windows, macOS, Linux** дээр ажиллана. Suwayomi-ийн хөдөлгүүрийг дотроо ажиллуулдаг тул Keiyoushi-ийн 1000+ сайтын өргөтгөлийг ашиглах боломжтой.
 
