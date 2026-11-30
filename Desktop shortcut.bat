@@ -7,7 +7,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "foreach($p in @([Environment]::GetFolderPath('Desktop'), (Join-Path ([Environment]::GetFolderPath('Programs')) ''))){" ^
   " $l=$s.CreateShortcut((Join-Path $p 'Mangas.lnk'));" ^
   " $l.TargetPath=(Join-Path $d '.venv\Scripts\pythonw.exe'); $l.Arguments='\"'+(Join-Path $d 'app.py')+'\"';" ^
-  " $l.WorkingDirectory=$d; $l.IconLocation=(Join-Path $d 'icon.ico')+',0'; $l.Description='Mangas - by tengritoon.site'; $l.Save() }"
+  " $l.WorkingDirectory=$d; $l.IconLocation=(Join-Path $d 'icon.ico')+',0'; $l.Description='Mangas - by Izuru'; $l.Save() }"
 if errorlevel 1 (echo Tovchlol uusgej chadsangui. & pause & exit /b)
 echo Bolson: Desktop bolon Start tsesend "Mangas" tovchlol nemegdlee.
 pause

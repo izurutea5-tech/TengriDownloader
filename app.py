@@ -1,4 +1,4 @@
-"""Mangas (by tengritoon.site), хуучин нэр нь Tengri Downloader — Suwayomi маягийн манга/манхва татагч.
+"""Mangas (by Izuru), хуучин нэр нь Tengri Downloader — Suwayomi маягийн манга/манхва татагч.
 Ажиллуулах: python app.py   ->  http://127.0.0.1:4568
 """
 import hashlib
@@ -261,7 +261,7 @@ def lan_set():
 def manifest():
     return jsonify({"name": "Mangas", "short_name": "Mangas", "start_url": "/", "scope": "/",
                     "display": "standalone", "background_color": "#0a0b08", "theme_color": "#0e0f0a",
-                    "description": "Манга, манхва унших, татах — by tengritoon.site",
+                    "description": "Манга, манхва унших, татах — by Izuru",
                     "icons": [{"src": "/web/icon-192.png", "sizes": "192x192", "type": "image/png"},
                               {"src": "/web/icon.png", "sizes": "512x512", "type": "image/png"},
                               {"src": "/web/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]})
@@ -497,6 +497,7 @@ def open_url():
 def browse(sid):
     src = need_source(sid)
     mode, q, page = request.args.get("mode", "popular"), request.args.get("q", ""), int(request.args.get("page", 1))
+    http.set_fast(request.args.get("fast") == "1")
     try:
         if mode == "search" and q:
             return jsonify(src.search(q, page))
@@ -505,6 +506,8 @@ def browse(sid):
         return jsonify(src.latest(page) if mode == "latest" else src.popular(page))
     except Exception as e:
         return err(e, 502)
+    finally:
+        http.set_fast(False)
 
 
 _details_cache = {}
@@ -1293,7 +1296,7 @@ def _open_ui(url):
     webbrowser.open(url)
 
 
-VERSION = "3.7"
+VERSION = "3.8"
 
 
 def _auto_update(force=False):

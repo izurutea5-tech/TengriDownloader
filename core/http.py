@@ -80,7 +80,14 @@ def _check(r, url):
     return r
 
 
+def set_fast(on):
+    """Олон сайтаас нэг дор хайх үед: нэг удаа, богино хугацаатай оролдоно (удаан сайт бусдыгаа хүлээлгэхгүй)."""
+    _local.fast = bool(on)
+
+
 def request(method, url, referer=None, headers=None, retries=3, timeout=30, **kw):
+    if getattr(_local, "fast", False):
+        retries, timeout = 1, min(timeout, 15)
     h = dict(headers or {})
     if referer:
         h.setdefault("Referer", referer)

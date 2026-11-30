@@ -40,9 +40,9 @@ button,input,select{font:inherit;color:inherit}
 /* ---- sidebar ---- */
 nav{width:240px;flex:none;background:linear-gradient(180deg,#12140e,#0b0c09);border-right:1px solid var(--line);padding:16px 12px 12px;display:flex;flex-direction:column;gap:2px}
 nav .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 22px}
-nav .brand img.mk{width:42px;height:42px;flex:none;filter:drop-shadow(0 0 10px var(--glow))}
+nav .brand img.mk{display:none}
 nav .brand .wt{display:flex;flex-direction:column;min-width:0;line-height:1}
-nav .brand .wt img{width:158px;height:auto;display:block}
+nav .brand .wt img{width:186px;height:auto;display:block}
 nav .brand .wt small{font:600 9.5px/1 var(--display);letter-spacing:2.4px;white-space:nowrap;color:var(--mute);margin-top:6px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
 nav .brand .wt small:before{content:"";width:14px;height:2px;background:var(--yellow);border-radius:2px}
 nav .grp{font:600 10.5px/1 var(--display);letter-spacing:2px;text-transform:uppercase;color:var(--dim);padding:14px 12px 6px}
@@ -216,7 +216,7 @@ body.reading #view{padding:0;background:var(--rbg,#000)}
 .rend{text-align:center;padding:70px 20px 140px;width:100%;color:#ddd;cursor:default}.rend h3{font:600 22px var(--display);margin:6px 0 20px}
 
 /* ---- narrow windows ---- */
-@media (max-width:980px){nav{width:76px;padding:14px 8px}nav .brand .wt,nav .grp,nav a span.lbl,#engDot{display:none}nav .brand{justify-content:center;padding-bottom:16px}nav a{justify-content:center}nav a .badge{position:absolute;top:2px;right:4px}.hsearch{width:200px}.detail>img{width:150px}}
+@media (max-width:980px){nav .brand img.mk{display:block;width:42px;height:42px}nav{width:76px;padding:14px 8px}nav .brand .wt,nav .grp,nav a span.lbl,#engDot{display:none}nav .brand{justify-content:center;padding-bottom:16px}nav a{justify-content:center}nav a .badge{position:absolute;top:2px;right:4px}.hsearch{width:200px}.detail>img{width:150px}}
 
 /* ---- phone (iPhone / Android) ---- */
 @media (max-width:760px){
@@ -259,12 +259,55 @@ body.reading #view{padding:0;background:var(--rbg,#000)}
   .rpanel{left:10px;right:10px;width:auto}
   #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
+
+/* ============ Classic minimal — цэвэр, тэгш загвар (гэрэлтэлт, градиентгүй) ============ */
+:root{
+  --bg:#0c0c0c; --bg2:#101010; --panel:#141414; --card:#191919; --card2:#212121; --line:#242424; --line2:#2e2e2e;
+  --text:#ededed; --mute:#9a9a9a; --dim:#666;
+  --glow:transparent; --tint:color-mix(in srgb,var(--pink) 10%,transparent); --tint2:color-mix(in srgb,var(--pink) 5%,transparent);
+  --r:8px; --r-sm:6px;
+  --display:var(--ui);
+}
+body{background:var(--bg)!important}
+nav{background:var(--bg2)!important;border-right:1px solid var(--line)}
+nav .brand{padding:6px 10px 24px}
+nav .brand .wt small{font:500 10px/1 var(--ui);letter-spacing:1.6px;color:var(--dim)}
+nav .brand .wt small:before{display:none}
+nav .grp{font:600 10.5px/1 var(--ui);letter-spacing:1.2px;color:var(--dim)}
+nav a{border-radius:6px}
+nav a.on{background:var(--card)!important;color:var(--text)!important}
+nav a.on:before{box-shadow:none!important;width:2px;background:var(--pink)}
+header{background:var(--bg)!important;backdrop-filter:none!important}
+header h1{font:600 19px/1 var(--ui)!important;letter-spacing:0!important}
+.btn{border-radius:6px;box-shadow:none!important;filter:none!important;background:var(--card);border:1px solid var(--line2)}
+.btn:hover{background:var(--card2);border-color:#3a3a3a}
+.btn.fill{background:var(--pink)!important;color:var(--on-accent)!important;border-color:var(--pink)!important;box-shadow:none!important}
+.btn.fill:hover{background:var(--pink2)!important}
+input[type=text],input[type=number],input[type=password],select{background:var(--bg2);border-color:var(--line2);border-radius:6px}
+input:focus,select:focus{border-color:var(--pink)!important;box-shadow:none!important}
+.section{font:600 15px/1.2 var(--ui)!important;letter-spacing:0!important;color:var(--text)}
+.section:before{display:none!important}
+.tile{border-radius:6px;border-color:var(--line)}
+.tile:hover{transform:none!important;box-shadow:none!important;border-color:var(--pink)!important}
+.tile .t{background:linear-gradient(transparent,#000d 60%)!important}
+.tabs a{border-radius:6px}
+.tabs a.on{background:var(--card2)!important;color:var(--text)!important;box-shadow:inset 0 -2px 0 var(--pink)!important}
+.empty b{color:var(--mute)!important;text-shadow:none!important}
+.bar i,.updprog i{background:var(--pink)!important;box-shadow:none!important}
+.detail h2{font:700 28px/1.15 var(--ui)!important;letter-spacing:0!important}
+.detail>img{box-shadow:none!important}
+.desc{color:#c9c9c9!important}
+.cc{background:var(--card)!important}
+.cc:hover{transform:none!important;box-shadow:none!important}
+.updbar,.modal>div,.rpanel,#toast{box-shadow:0 8px 30px #0008!important;background:var(--panel)!important}
+.modal h3,.rend h3{font-family:var(--ui)!important;letter-spacing:0!important}
+.sw a.on{box-shadow:none!important}
 </style>
 </head>
 <body>
 <div class="app">
   <nav>
-    <a class="brand" href="#/library" title="Mangas"><img class="mk" src="/web/mark.png" alt=""><div class="wt"><img src="/web/wordtext.png" alt="Mangas"><small>by tengritoon.site</small></div></a>
+    <a class="brand" href="#/library" title="Mangas — by Izuru"><img class="mk" src="/web/mark.png" alt=""><div class="wt"><img src="/web/wordtext.png" alt="Mangas"><small>by Izuru</small></div></a>
     <div class="grp">Унших</div>
     <a href="#/library" data-r="library" title="Номын сан"><svg viewBox="0 0 24 24"><path d="M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H8V4h12v12z"/></svg><span class="lbl">Номын сан</span></a>
     <a href="#/updates" data-r="updates" title="Шинэчлэлт"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span class="lbl">Шинэчлэлт</span><span class="badge" id="updBadge" hidden></span></a>
@@ -645,7 +688,9 @@ R.search = async () => {
   prog();
   const one = async s => {
     try {
-      const r = await api(`/browse/${enc(s.id)}?mode=search&q=${enc(q)}`);
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 25000);
+      let r; try { r = await api(`/browse/${enc(s.id)}?mode=search&fast=1&q=${enc(q)}`, {signal: ctl.signal}); }
+      catch (e) { throw e.name === 'AbortError' ? new Error('Хугацаа хэтэрсэн (25 сек)') : e; } finally { clearTimeout(tm); }
       if (job.stop || my !== gen) return;
       if (r.items.length) {
         hits++;
@@ -664,7 +709,13 @@ R.search = async () => {
   const queue = sites.slice();
   const worker = async () => { while (queue.length && !job.stop && my === gen) await one(queue.shift()); };
   await Promise.all(Array.from({length: Math.min(5, queue.length)}, worker));
-  if (my === gen && !job.stop && !hits) $('#shits').innerHTML = `<div class="empty"><b>(｡•́︿•̀｡)</b>«${esc(q)}» олдсонгүй. Өөр нэрээр (англи / ромаар) хайж үзээрэй.</div>`;
+  if (my === gen && !job.stop && !hits) {
+    const bad = miss.filter(x => x.includes('class="sub err"')).length;
+    $('#shits').innerHTML = bad === sites.length
+      ? `<div class="empty"><b>!</b>Аль ч эх сурвалж руу холбогдож чадсангүй. Интернэт холболтоо шалгаад, доорх алдааг харна уу.</div>`
+      : `<div class="empty"><b>(｡•́︿•̀｡)</b>«${esc(q)}» олдсонгүй. Өөр нэрээр (англи / ромаар) хайж үзээрэй.</div>`;
+    if (bad) $('#smiss').open = true;
+  }
 };
 
 const tile = (m, sid) => `<a class="tile" href="#/manga?source=${encodeURIComponent(sid)}&id=${encodeURIComponent(m.id)}"><img loading="lazy" src="${img(m.cover, sid)}"><div class="t">${esc(m.title)}</div></a>`;
