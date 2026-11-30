@@ -1,4 +1,4 @@
-# Tengri Downloader — by tengritoon.site
+# Mangas — by tengritoon.site
 
 Манга, манхва уншиж татдаг PC програм. **Windows, macOS, Linux** дээр ажиллана. Suwayomi-ийн хөдөлгүүрийг дотроо ажиллуулдаг тул Keiyoushi-ийн 1000+ сайтын өргөтгөлийг ашиглах боломжтой.
 
@@ -6,14 +6,14 @@
 
 ### Windows
 1. [Python 3.8+](https://www.python.org/downloads/) суулгана (суулгахдаа **Add to PATH**-г чагтална).
-2. **`Tengri Downloader.bat`** дээр давхар дарна. Анх удаа сангуудаа өөрөө суулгана.
+2. **`Mangas.bat`** дээр давхар дарна. Анх удаа сангуудаа өөрөө суулгана.
 3. (Сонголтоор) **`Desktop shortcut.bat`** — Desktop болон Start цэсэнд Tengri логотой товчлол үүсгэнэ. Taskbar дээр Python-ий биш, Tengri-ийн дүрс харагдана.
 
 ### macOS
 1. Python 3: https://www.python.org/downloads/macos/ эсвэл `brew install python`.
-2. **`Tengri Downloader.command`** дээр давхар дарна.
+2. **`Mangas.command`** дээр давхар дарна.
    - «unidentified developer» гэвэл: файл дээр **баруун товч → Open → Open**.
-   - Эсвэл Terminal-д: `bash "Tengri Downloader.command"`.
+   - Эсвэл Terminal-д: `bash "Mangas.command"`.
 
 ### Linux
 ```bash
@@ -46,20 +46,20 @@ MangaDex, SushiScan (франц), мөн Madara / MangaThemesia загварта
 ### Шинэ хувилбар гаргах (хөгжүүлэгчид)
 1. `app.py` доторх `VERSION`-ийг нэмэгдүүл (жишээ нь `"3.2"`).
 2. (Сонголтоор) `RELEASE_NOTES.txt`-д шинэчлэлтийн тайлбар бич.
-3. `python tools/make-release.py 3.2` → `dist_release/` дотор `TengriDownloader-3.2.zip` ба `latest.json` үүснэ.
-4. GitHub Release гарга: `gh release create v3.2 dist_release/TengriDownloader-3.2.zip --title "Tengri Downloader 3.2" --notes-file dist_release/github-notes.md` (эсвэл GitHub → Releases → Draft a new release, zip-ээ хавсаргаж, `github-notes.md`-ийн текстийг тайлбарт хуул). Хэрэглэгчдийн програм `github:izurutea5-tech/TengriDownloader`-аас шинэчлэлтийг өөрөө олно.
+3. `python tools/make-release.py 3.2` → `dist_release/` дотор `Mangas-3.2.zip` ба `latest.json` үүснэ.
+4. GitHub Release гарга: `gh release create v3.2 dist_release/Mangas-3.2.zip --title "Mangas 3.2" --notes-file dist_release/github-notes.md` (эсвэл GitHub → Releases → Draft a new release, zip-ээ хавсаргаж, `github-notes.md`-ийн текстийг тайлбарт хуул). Хэрэглэгчдийн програм `github:izurutea5-tech/TengriDownloader`-аас шинэчлэлтийг өөрөө олно.
 
 Шинэчлэлтийн эх сурвалжийг Тохиргооноос сольж болно: `https://…/latest.json` эсвэл `github:owner/repo` (анхдагч: `github:izurutea5-tech/TengriDownloader`). Татсан файлыг `sha256`-аар шалгадаг тул гэмтсэн/өөрчлөгдсөн файл суухгүй.
 
 ## Windows .exe (хамгийн хялбар)
-GitHub-ийн [Releases](https://github.com/izurutea5-tech/TengriDownloader/releases/latest) хуудаснаас **TengriDownloader.exe**-г татаад давхар дар. Python болон бусад зүйл суулгах шаардлагагүй. Номын сан, тохиргоо `%LOCALAPPDATA%\Tengri Downloader`-д, татсан манга `Documents\Tengri Downloader`-д хадгалагдана. .exe нь шинэ хувилбар гармагц **өөрөө шинэчлэгдэнэ**.
+GitHub-ийн [Releases](https://github.com/izurutea5-tech/TengriDownloader/releases/latest) хуудаснаас **Mangas.exe**-г татаад давхар дар. Python болон бусад зүйл суулгах шаардлагагүй. Номын сан, тохиргоо `%LOCALAPPDATA%\Tengri Downloader`-д, татсан манга `Documents\Tengri Downloader`-д хадгалагдана. .exe нь шинэ хувилбар гармагц **өөрөө шинэчлэгдэнэ**.
 
 Шинэ хувилбар гаргахдаа `app.py` доторх `VERSION`-ийг өөрчилж commit хийгээд `git tag v3.2 && git push --tags` гэхэд GitHub Actions .exe болон zip-ийг өөрөө бүтээж Release гаргана.
 
 ## Программ болгох (гараар)
-- Windows: `tools/build-windows-exe.bat` → `dist/TengriDownloader/TengriDownloader.exe`
-- macOS: `tools/build-macos-app.sh` → `dist/Tengri Downloader.app`
-- **Анхаар:** гараар бүтээсэн `.exe` хавтас болон `.app` автоматаар шинэчлэгдэхгүй (GitHub Release-ийн дан .exe шинэчлэгддэг) (шинэ хувилбарыг гараар татна). Эх кодоор (.bat/.sh/.command) ажиллуулсан хувилбар автоматаар шинэчлэгдэнэ. (өгөгдөл `~/Library/Application Support/Tengri Downloader`-д хадгалагдана)
+- Windows: `tools/build-windows-exe.bat` → `dist/TengriDownloader/Mangas.exe`
+- macOS: `tools/build-macos-app.sh` → `dist/Mangas.app`
+- **Анхаар:** гараар бүтээсэн `.exe` хавтас болон `.app` автоматаар шинэчлэгдэхгүй (GitHub Release-ийн дан .exe шинэчлэгддэг) (шинэ хувилбарыг гараар татна). Эх кодоор (.bat/.sh/.command) ажиллуулсан хувилбар автоматаар шинэчлэгдэнэ. (өгөгдөл `~/Library/Application Support/Mangas`-д хадгалагдана)
 
 ## Асуудал гарвал
 - `debug (console).bat` (Windows) эсвэл `./tengri-downloader.sh --browser` (Mac/Linux): програмыг хөтөч дээр, алдааны мэдээлэлтэйгээр ажиллуулна.

@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Tengri Downloader
+title Mangas
 cd /d "%~dp0"
 where python >nul 2>nul || (echo Python suulgaagui baina. https://www.python.org/downloads/ -ees suulgaad "Add to PATH"-g chagtla. & pause & exit /b)
 if not exist ".venv\Scripts\python.exe" (

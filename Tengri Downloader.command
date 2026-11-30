@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tengri Downloader — macOS (Finder-ээс давхар дарж ажиллуулна)
+# Mangas — macOS (Finder-ээс давхар дарж ажиллуулна)
 xattr -dr com.apple.quarantine "$(dirname "$0")" 2>/dev/null
 cd "$(dirname "$0")" || exit 1
 PY=""

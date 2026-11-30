@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {"data", "engine", "downloads", ".venv", "venv", ".git", "dist", "dist_release", "build",
              "__pycache__", "node_modules", ".webview", ".github", "bins", "pkg"}
 SKIP_EXT = {".pyc", ".pyo", ".log"}
-TOP = "TengriDownloader"
+TOP = "Mangas"
 BASE_URL = os.environ.get("TENGRI_BASE_URL", "https://tengritoon.site/downloader")
 
 
@@ -38,7 +38,7 @@ def main():
         print(f"  [!] Анхаар: app.py доторх VERSION = {appver}, харин та {version} гэж байна. Тааруулна уу.")
     out = os.path.join(ROOT, "dist_release")
     os.makedirs(out, exist_ok=True)
-    zname = f"TengriDownloader-{version}.zip"
+    zname = f"Mangas-{version}.zip"
     zpath = os.path.join(out, zname)
     n = 0
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
@@ -71,7 +71,7 @@ def main():
     print("\n  ── Сонголт 1: өөрийн сайт ──")
     print(f"  dist_release/ доторх latest.json ба {zname}-ийг {BASE_URL}/ руу байршуулна.")
     print("\n  ── Сонголт 2: GitHub Release ──")
-    print(f'  gh release create v{version} "dist_release/{zname}" --title "Tengri Downloader {version}" --notes-file dist_release/github-notes.md')
+    print(f'  gh release create v{version} "dist_release/{zname}" --title "Mangas {version}" --notes-file dist_release/github-notes.md')
     print("  (эсвэл github.com → repo → Releases → Draft a new release: tag v" + version +
           f", {zname}-ийг хавсаргаж, github-notes.md-ийн агуулгыг тайлбарт хуулна)")
 

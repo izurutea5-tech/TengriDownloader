@@ -1,4 +1,4 @@
-"""Tengri Downloader (by tengritoon.site) — Suwayomi маягийн манга/манхва татагч.
+"""Mangas (by tengritoon.site), хуучин нэр нь Tengri Downloader — Suwayomi маягийн манга/манхва татагч.
 Ажиллуулах: python app.py   ->  http://127.0.0.1:4568
 """
 import hashlib
@@ -58,7 +58,7 @@ from core.sources import suwayomi as SW
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = int(os.environ.get("IZURU_PORT", 4568))
-APP_NAME = "Tengri Downloader"
+APP_NAME = "Mangas"
 app = Flask(__name__, static_folder=None)
 
 _src_cache = {}
@@ -158,13 +158,13 @@ def need_source(sid):
 LOCAL = {"127.0.0.1", "::1", "::ffff:127.0.0.1"}
 OPEN_PATHS = ("/web/", "/manifest.webmanifest", "/login", "/api/whoami", "/favicon.ico")
 LOGIN_HTML = """<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tengri Downloader — нэвтрэх</title><meta name="theme-color" content="#06141a"><link rel="icon" href="/web/favicon.png"><link rel="apple-touch-icon" href="/web/apple-touch-icon.png">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 400px at 70% 0,#0e7a9033,transparent),#050f13;color:#e7f7fb;font:16px -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+<title>Mangas — нэвтрэх</title><meta name="theme-color" content="#0e0f0a"><link rel="icon" href="/web/favicon.png"><link rel="apple-touch-icon" href="/web/apple-touch-icon.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 400px at 70% 0,#deff0c22,transparent),#0a0b08;color:#f3f6e8;font:16px -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
 form{width:min(340px,88vw);text-align:center}img{width:min(300px,80vw)}p{color:#89aab6;font-size:14px}
 input{width:100%;box-sizing:border-box;font-size:28px;letter-spacing:10px;text-align:center;padding:14px;border-radius:14px;border:1px solid #215066;background:#0d2530;color:#fff;outline:none}
-input:focus{border-color:#3fe3ff;box-shadow:0 0 0 3px #3fe3ff33}button{margin-top:14px;width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:700;color:#04222b;background:linear-gradient(135deg,#9af1ff,#3fe3ff 45%,#0e7a90)}
-.e{color:#ff5d73}</style></head><body><form method="post" action="/login"><img src="/web/wordmark.png" alt="Tengri Downloader">
-<p>Компьютер дээрх Tengri Downloader → Тохиргоо → «Утаснаас холбогдох» хэсэгт байгаа 6 оронтой PIN кодыг оруулна уу.</p>
+input:focus{border-color:#deff0c;box-shadow:0 0 0 3px #deff0c33}button{margin-top:14px;width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:700;color:#0e0f0a;background:linear-gradient(135deg,#efff8a,#deff0c 45%,#7a8f05)}
+.e{color:#ff5d73}</style></head><body><form method="post" action="/login"><img src="/web/wordmark.png" alt="Mangas">
+<p>Компьютер дээрх Mangas → Тохиргоо → «Утаснаас холбогдох» хэсэгт байгаа 6 оронтой PIN кодыг оруулна уу.</p>
 %s<input name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" autofocus placeholder="••••••"><button>Нэвтрэх</button></form></body></html>"""
 
 
@@ -259,8 +259,8 @@ def lan_set():
 
 @app.get("/manifest.webmanifest")
 def manifest():
-    return jsonify({"name": "Tengri Downloader", "short_name": "Tengri", "start_url": "/", "scope": "/",
-                    "display": "standalone", "background_color": "#050f13", "theme_color": "#06141a",
+    return jsonify({"name": "Mangas", "short_name": "Mangas", "start_url": "/", "scope": "/",
+                    "display": "standalone", "background_color": "#0a0b08", "theme_color": "#0e0f0a",
                     "description": "Манга, манхва унших, татах — by tengritoon.site",
                     "icons": [{"src": "/web/icon-192.png", "sizes": "192x192", "type": "image/png"},
                               {"src": "/web/icon.png", "sizes": "512x512", "type": "image/png"},
@@ -773,7 +773,7 @@ def backup_restore():
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
         if not data.get("izuru_backup"):
-            return err("Энэ нь Tengri Downloader-ийн нөөц файл биш байна")
+            return err("Энэ нь Mangas-ийн нөөц файл биш байна")
         for k in BACKUP_KEYS:
             if k in data and k != "settings":
                 store.save(k, data[k])
@@ -1293,7 +1293,7 @@ def _open_ui(url):
     webbrowser.open(url)
 
 
-VERSION = "3.6"
+VERSION = "3.7"
 
 
 def _auto_update(force=False):
@@ -1387,7 +1387,7 @@ def main():
             icon = os.path.join(store.ASSETS, "web", "icon.png")
             app.config["webview"] = webview
             win = webview.create_window(APP_NAME, url, width=1400, height=880, min_size=(900, 600),
-                                        background_color="#06141a", text_select=True)
+                                        background_color="#0a0b08", text_select=True)
 
             def pick_path(kind="folder"):
                 FD = getattr(webview, "FileDialog", None)

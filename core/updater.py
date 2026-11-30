@@ -231,9 +231,9 @@ def _stage_binary(path, stage, latest):
         elif kind == "linux":
             import tarfile
             with tarfile.open(path) as t:
-                m = next((x for x in t.getmembers() if x.isfile() and os.path.basename(x.name) == "TengriDownloader"), None)
+                m = next((x for x in t.getmembers() if x.isfile() and os.path.basename(x.name) in ("Mangas", "TengriDownloader")), None)
                 if not m:
-                    raise RuntimeError("Шинэчлэлтийн архивт TengriDownloader алга")
+                    raise RuntimeError("Шинэчлэлтийн архивт програм алга")
                 with t.extractfile(m) as src, open(os.path.join(stage, "new"), "wb") as out:
                     shutil.copyfileobj(src, out)
             os.chmod(os.path.join(stage, "new"), 0o755)

@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Tengri Downloader
+title Mangas
 cd /d "%~dp0\.."
 where python >nul 2>nul || (echo Python suulgaagui baina. https://www.python.org/downloads/ -ees suulgaad "Add to PATH"-g chagtla. & pause & exit /b)
 if not exist ".venv\Scripts\python.exe" (
@@ -24,7 +24,7 @@ if errorlevel 1 (
 )
 cd /d "%~dp0\.."
 ".venv\Scripts\python.exe" -m pip install pyinstaller
-".venv\Scripts\pyinstaller.exe" --noconfirm --onedir --windowed --name "TengriDownloader" --icon icon.ico --add-data "web;web" --collect-all curl_cffi --collect-all webview app.py || (pause & exit /b)
-if exist "engine\bin\Suwayomi-Server.jar" (xcopy /E /I /Y /Q engine "dist\TengriDownloader\engine" >nul)
-echo Bolson: dist\TengriDownloader\TengriDownloader.exe
+".venv\Scripts\pyinstaller.exe" --noconfirm --onedir --windowed --name "Mangas" --icon icon.ico --add-data "web;web" --collect-all curl_cffi --collect-all webview app.py || (pause & exit /b)
+if exist "engine\bin\Suwayomi-Server.jar" (xcopy /E /I /Y /Q engine "dist\Mangas\engine" >nul)
+echo Bolson: dist\Mangas\Mangas.exe
 pause

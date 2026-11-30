@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tengri Downloader — Linux эхлүүлэгч
+# Mangas (хуучин нэр Tengri Downloader) — Linux эхлүүлэгч
 cd "$(dirname "$0")" || exit 1
 PY=""
 for c in python3.13 python3.12 python3.11 python3.10 python3 python; do

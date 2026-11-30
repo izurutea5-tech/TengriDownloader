@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06141a">
+<meta name="theme-color" content="#0e0f0a">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/web/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tengri">
-<title>Tengri Downloader</title>
+<title>Mangas</title>
 <link rel="icon" type="image/png" href="/web/favicon.png">
 <meta name="color-scheme" content="dark">
 <style>
-/* ============ Tengri Downloader — design system ============ */
+/* ============ Mangas — design system ============ */
 :root{
-  --bg:#050f13; --bg2:#071820; --panel:#0a1d25; --card:#0d2530; --card2:#123241; --line:#17394a; --line2:#215066;
-  --text:#e7f7fb; --mute:#89aab6; --dim:#5d7f8b;
-  --pink:#3fe3ff; --pink2:#9af1ff;              /* гол өнгө (лого: цэнхэр-ногоон) */
-  --deep:#0e7a90; --yellow:#ffc93a; --ok:#3ddc97; --err:#ff5d73; --warn:#ffc93a;
-  --on-accent:#04222b;
+  --bg:#0a0b08; --bg2:#0e100b; --panel:#13150f; --card:#181b13; --card2:#20241a; --line:#262a1e; --line2:#353b29;
+  --text:#f3f6e8; --mute:#a3a993; --dim:#6f7563;
+  --pink:#deff0c; --pink2:#efff8a;              /* гол өнгө (лого: лайм ногоон) */
+  --deep:color-mix(in srgb,var(--pink) 55%,#000); --yellow:#ffc93a; --ok:#3ddc97; --err:#ff5d73; --warn:#ffc93a;
+  --on-accent:#0e0f0a;
   --tint:color-mix(in srgb,var(--pink) 16%,transparent); --tint2:color-mix(in srgb,var(--pink) 8%,transparent);
   --glow:color-mix(in srgb,var(--pink) 35%,transparent);
   --r:12px; --r-sm:8px;
@@ -38,7 +38,7 @@ button,input,select{font:inherit;color:inherit}
 .app{display:flex;height:100vh}
 
 /* ---- sidebar ---- */
-nav{width:240px;flex:none;background:linear-gradient(180deg,#081c24,#06141a);border-right:1px solid var(--line);padding:16px 12px 12px;display:flex;flex-direction:column;gap:2px}
+nav{width:240px;flex:none;background:linear-gradient(180deg,#12140e,#0b0c09);border-right:1px solid var(--line);padding:16px 12px 12px;display:flex;flex-direction:column;gap:2px}
 nav .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 22px}
 nav .brand img.mk{width:42px;height:42px;flex:none;filter:drop-shadow(0 0 10px var(--glow))}
 nav .brand .wt{display:flex;flex-direction:column;min-width:0;line-height:1}
@@ -223,7 +223,7 @@ body.reading #view{padding:0;background:var(--rbg,#000)}
   html,body{height:100%;overflow:hidden}
   input[type=text],input[type=number],input[type=password],select{font-size:16px}
   .app{flex-direction:column-reverse;height:100dvh}
-  nav{width:100%;flex:none;flex-direction:row;padding:4px 2px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);justify-content:space-around;gap:0;background:#06141af5;backdrop-filter:blur(14px)}
+  nav{width:100%;flex:none;flex-direction:row;padding:4px 2px calc(4px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);justify-content:space-around;gap:0;background:#0b0c09f5;backdrop-filter:blur(14px)}
   nav .brand,nav .grp,#engDot{display:none!important}
   nav a{flex:1;min-width:0;flex-direction:column;gap:2px;padding:6px 2px 4px;font-size:10px;justify-content:center;border-radius:10px}
   nav a span.lbl{display:block!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -264,7 +264,7 @@ body.reading #view{padding:0;background:var(--rbg,#000)}
 <body>
 <div class="app">
   <nav>
-    <a class="brand" href="#/library" title="Tengri Downloader"><img class="mk" src="/web/mark.png" alt=""><div class="wt"><img src="/web/wordtext.png" alt="Tengri Downloader"><small>by tengritoon.site</small></div></a>
+    <a class="brand" href="#/library" title="Mangas"><img class="mk" src="/web/mark.png" alt=""><div class="wt"><img src="/web/wordtext.png" alt="Mangas"><small>by tengritoon.site</small></div></a>
     <div class="grp">Унших</div>
     <a href="#/library" data-r="library" title="Номын сан"><svg viewBox="0 0 24 24"><path d="M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H8V4h12v12z"/></svg><span class="lbl">Номын сан</span></a>
     <a href="#/updates" data-r="updates" title="Шинэчлэлт"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span class="lbl">Шинэчлэлт</span><span class="badge" id="updBadge" hidden></span></a>
@@ -372,7 +372,7 @@ R.library = async () => {
   const my = gen;
   const [lib, hist] = await Promise.all([api('/library'), api('/history')]);
   if (my !== gen) return;
-  if (!lib.length && !hist.length) { V.innerHTML = `<div class="empty"><img class="hero" src="/web/wordmark.png" alt="Tengri Downloader">Номын сан хоосон байна. Манга хайж олоод «Номын санд нэмэх» дарвал энд харагдана.<br><br><a class="btn fill big" href="#/browse">Манга хайх</a></div>`; return; }
+  if (!lib.length && !hist.length) { V.innerHTML = `<div class="empty"><img class="hero" src="/web/wordmark.png" alt="Mangas">Номын сан хоосон байна. Манга хайж олоод «Номын санд нэмэх» дарвал энд харагдана.<br><br><a class="btn fill big" href="#/browse">Манга хайх</a></div>`; return; }
   const seen = new Set(), cont = hist.filter(h => !seen.has(h.key) && seen.add(h.key)).slice(0, 12);
   const cats = [...new Set(lib.map(m => m.category).filter(Boolean))].sort();
   let q = '', sort = pref('libSort', 'title'), filter = pref('libFilter', 'all'), cat = pref('libCat', '*');
@@ -1078,7 +1078,7 @@ R.settings = async () => {
     <div class="setting"><div><div>Номын санг автоматаар шалгах (цаг)</div><div class="muted">0 = унтраах</div></div><input type="number" id="s_upd" min="0" step="1" value="${s.auto_update_hours}" style="width:90px"></div>
     <div class="setting"><div><div>Cloudflare-тэсвэртэй хүсэлт (curl_cffi)</div></div><span class="${s.curl_cffi ? '' : 'err'}">${s.curl_cffi ? 'Идэвхтэй ✓' : 'Суугаагүй — pip install curl_cffi'}</span></div>
     <div class="section">Програм</div>
-    <div class="setting"><div><div>Хувилбар</div><div class="muted" id="verInfo">Tengri Downloader</div></div><button class="btn" id="s_chk">Шинэчлэлт шалгах</button></div>
+    <div class="setting"><div><div>Хувилбар</div><div class="muted" id="verInfo">Mangas</div></div><button class="btn" id="s_chk">Шинэчлэлт шалгах</button></div>
     <div class="setting"><div><div>Шинэчлэлтийг автоматаар шалгах</div><div class="muted">Асах үед болон 6 цаг тутамд</div></div><input type="checkbox" id="s_autoupd" style="accent-color:var(--pink);width:22px;height:22px"></div>
     <div class="setting"><div><div>Шинэчлэлтийг автоматаар татаж суулгах</div><div class="muted">Шинэ хувилбарыг цаана нь татаж, дараагийн асалтад өөрөө суулгана</div></div><input type="checkbox" id="s_autoinst" style="accent-color:var(--pink);width:22px;height:22px"></div>
     <div class="setting"><div><div>Шинэчлэлтийн эх сурвалж</div><div class="muted">Хоосон = анхдагч (GitHub: izurutea5-tech/TengriDownloader). Эсвэл өөр latest.json холбоос</div></div><input type="text" id="s_feed" style="width:360px" placeholder="github:izurutea5-tech/TengriDownloader"></div>
@@ -1090,7 +1090,7 @@ R.settings = async () => {
     <div class="setting"><div><div>Сэргээх</div><div class="muted">Нөөц файлын зам (одоогийн номын сан, түүхийг дарж бичнэ)</div></div><div class="row"><input type="text" id="s_rs" style="width:330px" placeholder="…\\data\\backups\\tengri-backup-….json" list="bkList"><datalist id="bkList"></datalist><button class="btn ghost" id="s_rsb">Сэргээх</button></div></div>
     <div class="setting"><div><div>Зургийн кэш</div><div class="muted" id="cacheInfo">…</div></div><button class="btn ghost" id="s_cc">Цэвэрлэх</button></div>
     <div class="section">Хөдөлгүүр (өргөтгөлүүдийг ажиллуулагч)</div>
-    <div class="muted" style="font-size:12px">Tengri Downloader нь Suwayomi-ийн серверийг дотроо нуугдмал асааж, өргөтгөлүүдийг ажиллуулдаг. Suwayomi Launcher-ийг тусад нь асаах шаардлагагүй.</div>
+    <div class="muted" style="font-size:12px">Mangas нь Suwayomi-ийн серверийг дотроо нуугдмал асааж, өргөтгөлүүдийг ажиллуулдаг. Suwayomi Launcher-ийг тусад нь асаах шаардлагагүй.</div>
     <div class="setting"><div>Горим</div><select id="s_mode"><option value="builtin" ${s.engine_mode === 'builtin' ? 'selected' : ''}>Дотоод (санал болгох)</option><option value="external" ${s.engine_mode === 'external' ? 'selected' : ''}>Гадаад Suwayomi сервер</option></select></div>
     <div id="engBox"></div>
     <div class="ext-only setting"><div>Suwayomi серверийн хаяг</div><input type="text" id="s_swu" style="width:420px" value="${esc(s.suwayomi_url)}"></div>
@@ -1109,16 +1109,16 @@ R.settings = async () => {
     const u = await api('/update').catch(() => null);
     if (!u) return;
     $('#s_autoupd').checked = u.auto; $('#s_autoinst').checked = u.auto_install; $('#s_feed').value = (u.feed === 'github:izurutea5-tech/TengriDownloader' ? '' : u.feed);
-    const setVer = () => { const l = u.latest; $('#verInfo').innerHTML = `Tengri Downloader <b>${esc(u.current)}</b>` + (u.frozen ? ' · (exe/app)' : '') + (l ? (l.available ? ` · <span style="color:var(--pink2)">шинэ ${esc(l.version)} гарсан</span>` : ' · <span class="ok">хамгийн сүүлийн ✓</span>') : (u.error ? ` · <span class="err">${esc(u.error)}</span>` : '')); };
+    const setVer = () => { const l = u.latest; $('#verInfo').innerHTML = `Mangas <b>${esc(u.current)}</b>` + (u.frozen ? ' · (exe/app)' : '') + (l ? (l.available ? ` · <span style="color:var(--pink2)">шинэ ${esc(l.version)} гарсан</span>` : ' · <span class="ok">хамгийн сүүлийн ✓</span>') : (u.error ? ` · <span class="err">${esc(u.error)}</span>` : '')); };
     setVer();
     if (u.latest && u.latest.available) $('#s_chk').textContent = 'Шинэчлэх…';
-    $('#s_chk').onclick = async () => { $('#s_chk').disabled = true; $('#verInfo').innerHTML = 'Tengri Downloader · шалгаж байна…';
+    $('#s_chk').onclick = async () => { $('#s_chk').disabled = true; $('#verInfo').innerHTML = 'Mangas · шалгаж байна…';
       try { await api('/update', {method: 'POST', body: {feed: $('#s_feed').value.trim(), auto: $('#s_autoupd').checked}}); } catch (e) {}
       window._upd = await api('/update?check=1'); $('#s_chk').disabled = false;
-      if (window._upd.latest && window._upd.latest.available) { showUpdateModal(); } else { const uu = window._upd; $('#verInfo').innerHTML = `Tengri Downloader <b>${esc(uu.current)}</b> · ` + (uu.error ? `<span class="err">${esc(uu.error)}</span>` : '<span class="ok">хамгийн сүүлийн ✓</span>'); } };
+      if (window._upd.latest && window._upd.latest.available) { showUpdateModal(); } else { const uu = window._upd; $('#verInfo').innerHTML = `Mangas <b>${esc(uu.current)}</b> · ` + (uu.error ? `<span class="err">${esc(uu.error)}</span>` : '<span class="ok">хамгийн сүүлийн ✓</span>'); } };
     $('#s_autoupd').onchange = $('#s_autoinst').onchange = $('#s_feed').onchange = () => api('/update', {method: 'POST', body: {feed: $('#s_feed').value.trim(), auto: $('#s_autoupd').checked, auto_install: $('#s_autoinst').checked}});
   })();
-  const accDraw = () => document.querySelectorAll('#s_acc a').forEach(a => a.classList.toggle('on', a.dataset.k === pref('accent', 'cyan')));
+  const accDraw = () => document.querySelectorAll('#s_acc a').forEach(a => a.classList.toggle('on', a.dataset.k === pref('accent', 'lime')));
   $('#s_acc').onclick = e => { const a = e.target.closest('a'); if (a) { setPref('accent', a.dataset.k); applyTheme(); accDraw(); } }; accDraw();
   const bk = async () => { const b = await api('/backup'); $('#bkList').innerHTML = b.files.map(f => `<option value="${esc(f)}">`).join(''); $('#bkInfo').textContent = b.files.length ? 'Сүүлийн нөөц: ' + b.files[0] : 'Хавтас: ' + b.dir; };
   bk(); api('/cache').then(c => $('#cacheInfo').textContent = (c.bytes / 1048576).toFixed(0) + ' MB — хавтас, уншсан хуудасны түр хуулбар');
@@ -1176,8 +1176,8 @@ async function engDot() {
   try { const e = await api('/engine'); const c = {running: 'var(--ok)', external: 'var(--ok)', starting: 'var(--pink2)'}[e.status] || 'var(--err)';
     $('#engDot').innerHTML = `<span style="color:${c}">●</span> Хөдөлгүүр: ${({running: 'ажиллаж байна', starting: 'асаж байна…', external: 'гадаад', stopped: 'зогссон', missing: 'тохируулаагүй', error: 'алдаа'})[e.status] || e.status}`; } catch {}
 }
-const ACCENTS = {cyan: ['#3fe3ff', '#9af1ff'], yellow: ['#ffc93a', '#ffe08a'], pink: ['#ff4fa3', '#ff9ccb'], violet: ['#8e6bff', '#b7a0ff'], blue: ['#3d8bff', '#82b6ff'], teal: ['#14b8a0', '#5fe0cb'], orange: ['#f5803c', '#ffae7d'], red: ['#f0485a', '#ff8794']};
-function applyTheme() { const c = ACCENTS[pref('accent', 'cyan')] || ACCENTS.cyan; document.documentElement.style.setProperty('--pink', c[0]); document.documentElement.style.setProperty('--pink2', c[1]); }
+const ACCENTS = {lime: ['#deff0c', '#efff8a'], cyan: ['#3fe3ff', '#9af1ff'], yellow: ['#ffc93a', '#ffe08a'], pink: ['#ff4fa3', '#ff9ccb'], violet: ['#8e6bff', '#b7a0ff'], blue: ['#3d8bff', '#82b6ff'], teal: ['#14b8a0', '#5fe0cb'], orange: ['#f5803c', '#ffae7d'], red: ['#f0485a', '#ff8794']};
+function applyTheme() { const c = ACCENTS[pref('accent', 'lime')] || ACCENTS.lime; document.documentElement.style.setProperty('--pink', c[0]); document.documentElement.style.setProperty('--pink2', c[1]); }
 applyTheme();
 async function checkUpdate(opts = {}) {
   let u;
