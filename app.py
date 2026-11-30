@@ -270,13 +270,16 @@ def manifest():
 # ---------------- UI ----------------
 @app.get("/")
 def index():
-    return send_from_directory(os.path.join(store.ASSETS, "web"), "index.html")
+    resp = send_from_directory(os.path.join(store.ASSETS, "web"), "index.html")
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
 
 
 @app.get("/web/<path:name>")
 def web_asset(name):
     resp = send_from_directory(os.path.join(store.ASSETS, "web"), name)
-    resp.headers["Cache-Control"] = "max-age=86400"
+    # Шинэчлэлтийн дараа хуучин лого/зураг кэшээс гарахгүйн тулд үргэлж шалгуулна (өөрчлөгдөөгүй бол 304).
+    resp.headers["Cache-Control"] = "no-cache"
     return resp
 
 
@@ -1296,7 +1299,7 @@ def _open_ui(url):
     webbrowser.open(url)
 
 
-VERSION = "3.8"
+VERSION = "3.9"
 
 
 def _auto_update(force=False):

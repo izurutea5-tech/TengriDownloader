@@ -270,7 +270,7 @@ body.reading #view{padding:0;background:var(--rbg,#000)}
 }
 body{background:var(--bg)!important}
 nav{background:var(--bg2)!important;border-right:1px solid var(--line)}
-nav .brand{padding:6px 10px 24px}
+nav .brand{padding:6px 10px 24px;outline:none}nav .brand:focus,nav .brand:focus-visible{outline:none;box-shadow:none}
 nav .brand .wt small{font:500 10px/1 var(--ui);letter-spacing:1.6px;color:var(--dim)}
 nav .brand .wt small:before{display:none}
 nav .grp{font:600 10.5px/1 var(--ui);letter-spacing:1.2px;color:var(--dim)}
@@ -307,7 +307,7 @@ input:focus,select:focus{border-color:var(--pink)!important;box-shadow:none!impo
 <body>
 <div class="app">
   <nav>
-    <a class="brand" href="#/library" title="Mangas — by Izuru"><img class="mk" src="/web/mark.png" alt=""><div class="wt"><img src="/web/wordtext.png" alt="Mangas"><small>by Izuru</small></div></a>
+    <a class="brand" href="#/library" title="Mangas — by Izuru"><img class="mk" src="/web/mark.png?v=mangas2" alt=""><div class="wt"><img src="/web/wordtext.png?v=mangas2" alt="Mangas"><small>by Izuru</small></div></a>
     <div class="grp">Унших</div>
     <a href="#/library" data-r="library" title="Номын сан"><svg viewBox="0 0 24 24"><path d="M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H8V4h12v12z"/></svg><span class="lbl">Номын сан</span></a>
     <a href="#/updates" data-r="updates" title="Шинэчлэлт"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span class="lbl">Шинэчлэлт</span><span class="badge" id="updBadge" hidden></span></a>
@@ -415,7 +415,7 @@ R.library = async () => {
   const my = gen;
   const [lib, hist] = await Promise.all([api('/library'), api('/history')]);
   if (my !== gen) return;
-  if (!lib.length && !hist.length) { V.innerHTML = `<div class="empty"><img class="hero" src="/web/wordmark.png" alt="Mangas">Номын сан хоосон байна. Манга хайж олоод «Номын санд нэмэх» дарвал энд харагдана.<br><br><a class="btn fill big" href="#/browse">Манга хайх</a></div>`; return; }
+  if (!lib.length && !hist.length) { V.innerHTML = `<div class="empty"><img class="hero" src="/web/wordmark.png?v=mangas2" alt="Mangas">Номын сан хоосон байна. Манга хайж олоод «Номын санд нэмэх» дарвал энд харагдана.<br><br><a class="btn fill big" href="#/browse">Манга хайх</a></div>`; return; }
   const seen = new Set(), cont = hist.filter(h => !seen.has(h.key) && seen.add(h.key)).slice(0, 12);
   const cats = [...new Set(lib.map(m => m.category).filter(Boolean))].sort();
   let q = '', sort = pref('libSort', 'title'), filter = pref('libFilter', 'all'), cat = pref('libCat', '*');
