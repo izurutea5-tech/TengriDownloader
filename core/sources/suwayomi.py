@@ -53,6 +53,8 @@ class Client:
             if "401" in str(e) and self.user and not self.token:
                 self.login()
                 r = self._post(query, variables)
+            elif "хугацаа хэтэрсэн" in str(e):
+                raise http.HttpError("Сайт 2 минутын дотор хариу өгсөнгүй — сайт удаан эсвэл Cloudflare-ээр хаагдсан байж магадгүй.")
             elif not str(e).startswith("HTTP "):
                 raise http.HttpError(f"Suwayomi сервертэй холбогдож чадсангүй ({self.url}). Suwayomi асаалттай эсэхийг шалга.")
             else:

@@ -85,7 +85,21 @@ def set_fast(on):
     _local.fast = bool(on)
 
 
-def request(method, url, referer=None, headers=None, retries=3, timeout=30, **kw):
+_PLAIN_UA = "Mangas/3 (+https://github.com/izurutea5-tech/TengriDownloader)"
+
+
+def plain_session():
+    """Нээлттэй API-уудад (MangaDex г.м.) хөтөч дуурайлгүй, өөрийгөө танилцуулсан энгийн клиент."""
+    s = getattr(_local, "ps", None)
+    if s is None:
+        import requests
+        s = requests.Session()
+        s.headers.update({"User-Agent": _PLAIN_UA, "Accept": "application/json"})
+        _local.ps = s
+    return s
+
+
+def request(method, url, referer=None, headers=None, retries=3, timeout=30, plain=False, **kw):
     if getattr(_local, "fast", False):
         retries, timeout = 1, min(timeout, 15)
     h = dict(headers or {})
@@ -101,7 +115,7 @@ def request(method, url, referer=None, headers=None, retries=3, timeout=30, **kw
     last = None
     for i in range(retries):
         try:
-            r = session().request(method, url, headers=h, timeout=timeout, **kw)
+            r = (plain_session() if plain else session()).request(method, url, headers=h, timeout=timeout, **kw)
             if r.status_code in (429, 502, 503, 504) and i < retries - 1:
                 time.sleep(2 * (i + 1))
                 continue
@@ -112,9 +126,21 @@ def request(method, url, referer=None, headers=None, retries=3, timeout=30, **kw
                 break
             time.sleep(1 + i)
         except Exception as e:
-            last = HttpError(f"{type(e).__name__}: {e}")
+            if "timed out" in str(e).lower() or "timeout" in type(e).__name__.lower():
+                last = HttpError(f"Сайт хариу өгсөнгүй (хугацаа хэтэрсэн): {url}")
+            else:
+                last = HttpError(f"{type(e).__name__}: {e}")
             time.sleep(1 + i)
     raise last
+
+
+def get_json(url, **kw):
+    r = get(url, **kw)
+    try:
+        return r.json()
+    except ValueError:
+        head = (r.text or "")[:120].replace("\n", " ")
+        raise HttpError(f"Сайт JSON биш хариу өгөв (HTTP {r.status_code}): {head}")
 
 
 def get(url, **kw):

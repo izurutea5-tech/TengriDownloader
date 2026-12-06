@@ -36,7 +36,7 @@ class MangaDex(Source):
         limit = 24
         params = [("limit", limit), ("offset", (page - 1) * limit), ("includes[]", "cover_art"),
                   ("availableTranslatedLanguage[]", self.lang), ("hasAvailableChapters", "true")] + RATINGS + extra
-        d = http.get(API + "/manga", params=params).json()
+        d = http.get_json(API + "/manga", params=params, plain=True)
         items = [{"id": m["id"], "title": _title(m["attributes"]), "cover": self._cover(m)} for m in d["data"]]
         return {"items": items, "has_next": d["offset"] + limit < d["total"]}
 
@@ -50,7 +50,7 @@ class MangaDex(Source):
         return self._query(page, [("title", query), ("order[relevance]", "desc")])
 
     def genres(self):
-        d = http.get(API + "/manga/tag").json()
+        d = http.get_json(API + "/manga/tag", plain=True)
         return sorted([{"id": t["id"], "name": t["attributes"]["name"].get("en") or "?"}
                        for t in d["data"] if t["attributes"].get("group") in ("genre", "theme")],
                       key=lambda g: g["name"].lower())
@@ -59,13 +59,13 @@ class MangaDex(Source):
         return self._query(page, [("includedTags[]", genre_id), ("order[followedCount]", "desc")])
 
     def details(self, manga_id):
-        m = http.get(f"{API}/manga/{manga_id}", params=[("includes[]", "cover_art"), ("includes[]", "author")]).json()["data"]
+        m = http.get_json(f"{API}/manga/{manga_id}", params=[("includes[]", "cover_art"), ("includes[]", "author")], plain=True)["data"]
         a = m["attributes"]
         chapters, offset = [], 0
         while True:
-            d = http.get(f"{API}/manga/{manga_id}/feed", params=[
+            d = http.get_json(f"{API}/manga/{manga_id}/feed", params=[
                 ("translatedLanguage[]", self.lang), ("order[chapter]", "desc"), ("limit", 500),
-                ("offset", offset), ("includeExternalUrl", 0), ("includes[]", "scanlation_group")] + RATINGS).json()
+                ("offset", offset), ("includeExternalUrl", 0), ("includes[]", "scanlation_group")] + RATINGS, plain=True)
             for c in d["data"]:
                 ca = c["attributes"]
                 if ca.get("pages", 1) == 0:
@@ -98,6 +98,6 @@ class MangaDex(Source):
         }
 
     def pages(self, chapter_id):
-        d = http.get(f"{API}/at-home/server/{chapter_id}").json()
+        d = http.get_json(f"{API}/at-home/server/{chapter_id}", plain=True)
         ch = d["chapter"]
         return [f"{d['baseUrl']}/data/{ch['hash']}/{f}" for f in ch["data"]]

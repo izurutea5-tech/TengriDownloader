@@ -125,6 +125,14 @@ def main():
                 res, errmsg = check(mk())
                 fixed = "засагдсан ✓" if not errmsg else "засвар хийсэн, гэхдээ ✗"
         log("  ", res, "OK" if not errmsg else "✗ " + errmsg)
+        if errmsg and sid.startswith("sw:"):
+            try:
+                with open(os.path.join(store.DATA, "engine.log"), encoding="utf-8", errors="replace") as f:
+                    tail = [x for x in f.read().splitlines() if "WARN" in x or "ERROR" in x or "Exception" in x][-6:]
+                for x in tail:
+                    log("   [engine]", x[:300])
+            except OSError:
+                pass
         rows.append((name, res, errmsg, fixed))
     out = ["| Сайт | Жагсаалт | Хайлт | Бүлэг | Зураг | Дүн |", "|---|---|---|---|---|---|"]
     for name, res, errmsg, fixed in rows:
