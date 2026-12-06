@@ -1335,7 +1335,7 @@ def _open_ui(url):
     webbrowser.open(url)
 
 
-VERSION = "4.0"
+VERSION = "4.1"
 
 
 def _auto_update(force=False):

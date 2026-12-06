@@ -522,9 +522,9 @@ R.browse = async (h) => {
     <details style="margin-top:26px"><summary class="muted" style="cursor:pointer">Холбоосоор нээх (өргөтгөлгүй сайт)</summary>
       <div class="row" style="margin-top:10px"><input type="text" id="openUrl" style="flex:1" placeholder="Манга хуудасны холбоос — https://..."><button class="btn" onclick="openUrl()">Нээх</button></div>
       <div class="muted" style="font-size:12px;margin-top:4px">Madara / MangaThemesia загвартай сайтыг өргөтгөлгүйгээр таньж ажиллуулна.</div></details>`;
-  $('#openUrl').onkeydown = e => e.key === 'Enter' && openUrl();
+  $('#openUrl').onkeydown = e => { if (e.key === 'Enter') openUrl(); };
   const gs = () => { const v = $('#gq').value.trim(); if (v) location.hash = '#/search?q=' + enc(v); };
-  $('#gq').onkeydown = e => e.key === 'Enter' && gs(); $('#gqb').onclick = gs;
+  $('#gq').onkeydown = e => { if (e.key === 'Enter') gs(); }; $('#gqb').onclick = gs;
   let err = '';
   try { SW = await api('/suwayomi/sources'); } catch (e) { err = e.message; SW = []; }
   if (my !== gen) return;
@@ -656,7 +656,7 @@ R.search = async () => {
     <div id="shits"></div><details id="smiss" hidden style="margin-top:18px"><summary class="muted" style="cursor:pointer"></summary><div class="list" style="margin-top:8px"></div></details>`;
   $('#sscope').value = scope;
   const go = () => { const v = $('#sq2').value.trim(); if (!v) return; setPref('srchScope', $('#sscope').value); location.hash = `#/search?q=${enc(v)}&scope=${$('#sscope').value}`; if (v === q && $('#sscope').value === scope) route(); };
-  $('#sgo').onclick = go; $('#sq2').onkeydown = e => e.key === 'Enter' && go();
+  $('#sgo').onclick = go; $('#sq2').onkeydown = e => { if (e.key === 'Enter') go(); };
   $('#sscope').onchange = go;
   if (!q) { $('#sq2').focus(); V.insertAdjacentHTML('beforeend', '<div class="empty"><b>⌕</b>Мангагийн нэрээ бичээд Enter дар. Хайлт нь таны нэмсэн сайтууд болон суулгасан өргөтгөлүүдээс нэг дор хайна.</div>'); return; }
   $('#hq').value = q;
@@ -729,7 +729,7 @@ function siteForm(s = {}) {
     <label>Хэл (MangaDex-д: en, ja, ko, mn …)</label><input type="text" id="f_lang" value="${esc(s.lang||'en')}">`;
 }
 const readForm = () => ({name: $('#f_name').value.trim(), base_url: $('#f_base').value.trim(), type: $('#f_type').value, manga_path: $('#f_path').value.trim() || 'manga', lang: $('#f_lang').value.trim() || 'en'});
-function modal(html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div>${html}</div>`; m.onclick = e => e.target === m && m.remove(); document.body.append(m); return m; }
+function modal(html) { const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div>${html}</div>`; m.onclick = e => { if (e.target === m) m.remove(); }; document.body.append(m); return m; }
 function addSite() {
   const m = modal(`<h3>Сайт нэмэх</h3><div class="row"><input type="text" id="d_url" style="flex:1" placeholder="Сайтын хаяг — https://..."><button class="btn" id="d_btn">Таних</button></div>
     <div id="d_form" style="margin-top:8px">${siteForm()}</div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" onclick="this.closest('.modal').remove()">Болих</button><button class="btn fill" id="d_save">Нэмэх</button></div>`);
@@ -780,7 +780,7 @@ async function browseSource(sid) {
     if (a.dataset.m === 'genre') { const o = $('#gp').style.display === 'none'; $('#gp').style.display = o ? '' : 'none'; if (o) $('#gq').focus(); return; }
     $('#gp').style.display = 'none'; mode = a.dataset.m; q = ''; g = gname = ''; $('#sq').value = ''; drawG(); reset(); });
   $('#sbtn').onclick = () => { q = $('#sq').value.trim(); mode = q ? 'search' : 'popular'; reset(); };
-  $('#sq').onkeydown = e => e.key === 'Enter' && $('#sbtn').click();
+  $('#sq').onkeydown = e => { if (e.key === 'Enter') $('#sbtn').click(); };
   let tok = 0;  // хайлт/таб солигдоход өмнөх (хоцорсон) хариуг хаяна
   async function load() {
     if (loading || !more) return;
