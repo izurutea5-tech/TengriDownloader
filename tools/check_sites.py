@@ -86,9 +86,12 @@ def check(src):
             res["хайлт"] = len(src.search(word, 1).get("items") or [])
         except Exception as e:
             res["хайлт"] = "✗ " + str(e)[:80]
-        d = src.details(items[0]["id"])
-        chs = [c for c in d.get("chapters") or [] if not c.get("locked")]
-        res["бүлэг"] = len(d.get("chapters") or [])
+        for it in items[:4]:  # зарим манга бүлэггүй (гадны сайт руу холбосон) байдаг — дараагийнхыг үзнэ
+            d = src.details(it["id"])
+            chs = [c for c in d.get("chapters") or [] if not c.get("locked")]
+            res["бүлэг"] = len(d.get("chapters") or [])
+            if chs:
+                break
         if not chs:
             return res, "бүлэг олдсонгүй"
         pages = src.pages(chs[-1]["id"])
