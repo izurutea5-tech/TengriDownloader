@@ -46,6 +46,7 @@ DEFAULTS = {
         "update_feed": "",
         "auto_update_check": True,
         "auto_update_install": True,
+        "auto_ext_update": True,
         "suwayomi_url": "http://127.0.0.1:4567",
         "suwayomi_user": "",
         "suwayomi_pass": "",

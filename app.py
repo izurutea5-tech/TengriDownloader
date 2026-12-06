@@ -22,7 +22,7 @@ for _k in ("NO_PROXY", "no_proxy"):
     if "127.0.0.1" not in _v:
         os.environ[_k] = ",".join(x for x in (_v, "127.0.0.1,localhost,::1") if x)
 
-from core import engine, http, lan, osutil, store, updater
+from core import doctor, engine, http, lan, osutil, store, updater
 
 
 def _setup_log():
@@ -344,6 +344,42 @@ def pick_endpoint():
             return jsonify({"path": osutil.pick(kind) or ""})
         except Exception:
             return err(f"Сонгох цонх нээгдсэнгүй — замаа гараар бичнэ үү ({e})")
+
+
+# ---------------- Автомат засвар ----------------
+@app.post("/api/doctor/<sid>")
+def doctor_fix(sid):
+    """Ажиллахгүй байгаа эх сурвалжийг оношилж, боломжтой бол автоматаар засна."""
+    def build(x):
+        if x.startswith(SW.PREFIX):
+            src = SW.build(x, store.load("settings"))
+        else:
+            src = get_source(x)
+        if not src:
+            raise http.HttpError("Эх сурвалж олдсонгүй")
+        return src
+    r = doctor.fix(sid, build)
+    print("doctor", sid, r, flush=True)
+    return jsonify(r)
+
+
+def _auto_ext_update():
+    """Хөдөлгүүр асмагц суулгасан өргөтгөлүүдийг шинэчилнэ — сайтууд өөрчлөгдөхөд засвар ихэнхдээ ингэж ирдэг."""
+    for _ in range(180):  # 6 минут хүртэл хүлээнэ
+        if engine.state.get("status") in ("running", "external"):
+            break
+        time.sleep(2)
+    else:
+        return
+    if not store.load("settings").get("auto_ext_update", True):
+        return
+    try:
+        done = doctor.auto_update_extensions(store.load("settings"))
+        if done:
+            print("Өргөтгөл шинэчлэгдлээ:", ", ".join(done), flush=True)
+            app.config["ext_updated"] = done
+    except Exception as e:
+        print("auto ext update:", e, flush=True)
 
 
 # ---------------- Extensions & repos ----------------
@@ -1369,6 +1405,7 @@ def main():
     if store.load("settings").get("lan_enabled"):
         lan.start(app)
     threading.Thread(target=_update_poller, daemon=True).start()
+    threading.Thread(target=_auto_ext_update, daemon=True).start()
     atexit.register(engine.stop)
 
     def _quit(*_):

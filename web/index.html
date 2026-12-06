@@ -302,6 +302,7 @@ input:focus,select:focus{border-color:var(--pink)!important;box-shadow:none!impo
 .updbar,.modal>div,.rpanel,#toast{box-shadow:0 8px 30px #0008!important;background:var(--panel)!important}
 .modal h3,.rend h3{font-family:var(--ui)!important;letter-spacing:0!important}
 .sw a.on{box-shadow:none!important}
+.fixlog{text-align:left;max-width:640px;margin:12px auto 0;padding:10px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);font-size:12.5px;color:var(--mute);line-height:1.7}
 </style>
 </head>
 <body>
@@ -700,7 +701,7 @@ R.search = async () => {
       } else miss.push(`<div class="item"><div class="grow"><div class="name" style="font-size:13px">${esc(s.name)}</div></div><span class="muted">олдсонгүй</span></div>`);
     } catch (e) {
       if (job.stop || my !== gen) return;
-      miss.push(`<div class="item"><div class="grow"><div class="name" style="font-size:13px">${esc(s.name)}</div><div class="sub err">${esc(e.message)}</div></div></div>`);
+      miss.push(`<div class="item"><div class="grow"><div class="name" style="font-size:13px">${esc(s.name)}</div><div class="sub err">${esc(e.message)}</div></div><a class="btn" href="#/browse/${enc(s.id)}">Засах</a></div>`);
     } finally {
       if (!job.stop && my === gen) { done++; $('#smiss .list').innerHTML = miss.join(''); prog(); }
     }
@@ -780,18 +781,43 @@ async function browseSource(sid) {
     $('#gp').style.display = 'none'; mode = a.dataset.m; q = ''; g = gname = ''; $('#sq').value = ''; drawG(); reset(); });
   $('#sbtn').onclick = () => { q = $('#sq').value.trim(); mode = q ? 'search' : 'popular'; reset(); };
   $('#sq').onkeydown = e => e.key === 'Enter' && $('#sbtn').click();
+  let tok = 0;  // хайлт/таб солигдоход өмнөх (хоцорсон) хариуг хаяна
   async function load() {
-    if (loading || !more) return; loading = true; $('#sm').innerHTML = '<div class="spin" style="margin:10px auto"></div>';
+    if (loading || !more) return;
+    const my2 = tok; loading = true; $('#sm').innerHTML = '<div class="spin" style="margin:10px auto"></div>';
     try {
       const r = await api(`/browse/${encodeURIComponent(sid)}?mode=${mode}&q=${encodeURIComponent(q)}&g=${encodeURIComponent(g)}&page=${page}`);
+      if (my2 !== tok || my !== gen) return;
       $('#sg').insertAdjacentHTML('beforeend', r.items.map(m => tile(m, sid)).join(''));
       more = r.has_next && r.items.length > 0; page++;
-      $('#sm').innerHTML = more ? '<button class="btn" id="moreBtn">Цааш үзэх</button>' : (page === 2 && !r.items.length ? '<div class="muted">Юу ч олдсонгүй</div>' : '');
+      $('#sm').innerHTML = more ? '<button class="btn" id="moreBtn">Цааш үзэх</button>' : (page === 2 && !r.items.length ? `<div class="muted">${mode === 'search' ? `«${esc(q)}» олдсонгүй` : 'Юу ч олдсонгүй'}</div>` : '');
       if (more) $('#moreBtn').onclick = load;
-    } catch (e) { $('#sm').innerHTML = `<div class="err">${esc(e.message)}</div><br><button class="btn" onclick="route()">Дахин</button>`; }
-    loading = false;
+    } catch (e) {
+      if (my2 !== tok || my !== gen) return;
+      if (!fixTried && page === 1) { fixTried = true; loading = false; return autoFix(e.message); }
+      $('#sm').innerHTML = `<div class="err">${esc(e.message)}</div>${fixLog}<br><button class="btn" id="retryBtn">Дахин оролдох</button> <button class="btn" id="fixBtn">Автомат засвар</button>`;
+      $('#retryBtn').onclick = () => { more = true; load(); };
+      $('#fixBtn').onclick = () => autoFix(e.message);
+    } finally { if (my2 === tok) loading = false; }
   }
-  function reset() { page = 1; more = true; $('#sg').innerHTML = ''; tabs(); load(); }
+  let fixTried = false, fixLog = '';
+  async function autoFix(why) {
+    const my3 = tok;
+    $('#sm').innerHTML = `<div class="spin" style="margin:10px auto"></div><div class="muted">Сайт ажиллахгүй байна — автоматаар засаж байна…<br><span style="font-size:12px">${esc(why)}</span></div>`;
+    try {
+      const r = await api(`/doctor/${encodeURIComponent(sid)}`, {method: 'POST'});
+      if (my3 !== tok || my !== gen) return;
+      fixLog = `<div class="fixlog">${r.steps.map(x => `<div>• ${esc(x)}</div>`).join('')}</div>`;
+      if (r.ok) { toast('Сайт засагдлаа ✓'); fixTried = true; page = 1; more = true; $('#sg').innerHTML = ''; return load(); }
+      $('#sm').innerHTML = `<div class="err">Автоматаар засаж чадсангүй</div>${fixLog}<br><button class="btn" id="retryBtn">Дахин оролдох</button>`;
+      $('#retryBtn').onclick = () => { more = true; load(); };
+    } catch (e) {
+      if (my3 !== tok || my !== gen) return;
+      $('#sm').innerHTML = `<div class="err">${esc(why)}</div><br><button class="btn" id="retryBtn">Дахин оролдох</button>`;
+      $('#retryBtn').onclick = () => { more = true; load(); };
+    }
+  }
+  function reset() { tok++; loading = false; page = 1; more = true; $('#sg').innerHTML = ''; tabs(); load(); }
   V.onscroll = () => { if (location.hash.startsWith('#/browse/') && V.scrollTop + V.clientHeight > V.scrollHeight - 400) load(); };
   reset();
 }

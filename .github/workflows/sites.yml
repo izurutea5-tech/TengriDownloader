@@ -1,0 +1,31 @@
+# Сайтуудыг жинхэнэ интернэт дээр шалгах: GitHub → Actions → «Sites check» → Run workflow.
+# Нэрлэсэн өргөтгөлүүдийг суулгаж, програмын сайтуудтай хамт шалгаад, алдаатайг автоматаар засахыг оролдоно.
+name: Sites check
+
+on:
+  workflow_dispatch:
+    inputs:
+      extensions:
+        description: "Шалгах өргөтгөлүүд (таслалаар)"
+        default: "Comix,Akaza Scans,Arven Scans,Asmodeus Scans,Assorted Scans,Aster Scans,Asura Scans,MangaDex"
+        required: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Сангууд
+        run: pip install -r requirements.txt
+      - name: Шалгах
+        env:
+          EXTS: ${{ github.event.inputs.extensions }}
+        run: python tools/check_sites.py "$EXTS"
